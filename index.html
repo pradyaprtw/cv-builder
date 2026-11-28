@@ -492,7 +492,7 @@ pdfBtn.addEventListener("click", function () {
   saveBlob(d.output("blob"), "CV_" + fileBase() + ".pdf"); toast("PDF diunduh.");
 });
 saveBtn.addEventListener("click", function () {
-  saveBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "CV_data_" + fileBase() + ".json");
+  saveBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "CV_data" + fileBase() + ".json");
   toast("Data diunduh. Pakai Impor CV untuk membukanya lagi.");
 });
 var fileIn = document.getElementById("file-in");
