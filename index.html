@@ -241,8 +241,12 @@ function headerAtom(sz) {
   if (name) { b.ops.push({ k: "t", s: name, x: PT.W / 2, y: nsz * 0.85, st: "bold", sz: nsz, al: "c" }); b.h = nsz * 1.25; }
   var segs = [];
   function href(v, kind) { return kind === "mail" ? "mailto:" + v : /^https?:\/\//i.test(v) ? v : "https://" + v; }
-  [[state.phone, 0, ""], [state.email, 0, "mail"], [state.linkedin, 1, "web"], [state.github, 1, "web"]].forEach(function (p) {
-    if (p[0] && p[0].trim()) { if (segs.length) segs.push({ s: " | ", u: 0 }); var v = p[0].trim(); segs.push({ s: v, u: p[1], url: p[2] ? href(v, p[2]) : "" }); }
+  [[state.phone, 0, "", ""], [state.email, 0, "mail", ""], [state.linkedin, 1, "web", state.linkedinText], [state.github, 1, "web", state.githubText]].forEach(function (p) {
+    if (p[0] && p[0].trim()) {
+      if (segs.length) segs.push({ s: " | ", u: 0 });
+      var v = p[0].trim(), label = (p[3] || "").trim() || v.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+      segs.push({ s: label, u: p[1], url: p[2] ? href(v, p[2]) : "" });
+    }
   });
   if (segs.length) {
     var csz = sz;
@@ -387,7 +391,8 @@ var BHINT = "Satu poin per baris. Pakai **teks** untuk huruf tebal.";
 function renderForm() {
   var h = det("me", "", '<span class="sname">Data diri</span>',
     '<div class="grid2">' + fld("name", "Nama lengkap", state.name, { full: true }) + fld("phone", "Telepon", state.phone) + fld("email", "Email", state.email) +
-    fld("linkedin", "LinkedIn", state.linkedin) + fld("github", "GitHub", state.github) + fld("location", "Domisili", state.location, { full: true }) + "</div>");
+    fld("linkedin", "Alamat LinkedIn (URL)", state.linkedin, { ph: "linkedin.com/in/username" }) + fld("linkedinText", "Teks yang tampil di CV", state.linkedinText || "", { ph: "kosong = tampilkan alamat" }) +
+    fld("github", "Alamat GitHub (URL)", state.github, { ph: "github.com/username" }) + fld("githubText", "Teks yang tampil di CV", state.githubText || "", { ph: "kosong = tampilkan alamat" }) + fld("location", "Domisili", state.location, { full: true }) + "</div>");
   var n = state.sections.length;
   state.sections.forEach(function (sec, i) {
     var p = "sections." + i, body = fld(p + ".title", "Judul bagian", sec.title, { full: true });
